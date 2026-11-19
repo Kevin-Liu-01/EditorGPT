@@ -2,6 +2,12 @@
 
 This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
 
+## Environment
+
+`src/env.mjs` validates these at build time: `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` and `OPENAI_API_KEY`.
+
+`OPENAI_API_KEY` is read only on the server, by `src/pages/api/chat.ts`. The browser calls that route and never talks to OpenAI. Never give the key a `NEXT_PUBLIC_` prefix: Next.js copies those variables into the JavaScript every visitor downloads.
+
 ## What's next? How do I make an app with this?
 
 We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.

@@ -27,7 +27,7 @@ const Privacy: NextPage = () => {
           Privacy
         </h1>
         <p className="mt-2 text-base text-gray-500">
-          Last updated 5 November 2026
+          Last updated 18 November 2026
         </p>
         <p className="mt-6">
           EditorGPT is a code editor with a chat assistant, made by Kevin Liu.
@@ -51,8 +51,10 @@ const Privacy: NextPage = () => {
 
         <h2 className={heading}>Chat</h2>
         <p className="mt-2">
-          Chat messages go to OpenAI to write the reply. Your name and email
-          address are not sent.
+          Chat messages, with your code when you ask about it, pass through
+          EditorGPT&apos;s server to OpenAI to write the reply. Your name and
+          email address are not sent. To stop abuse, the server counts requests
+          from each IP address in memory for one minute.
         </p>
 
         <h2 className={heading}>Sharing</h2>
