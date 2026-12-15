@@ -5,17 +5,9 @@ import { useSession } from "next-auth/react";
 import { useState, useEffect, type FormEvent } from "react";
 // import { api } from "~/utils/api";
 import { UserCircleIcon, TrashIcon } from "@heroicons/react/solid";
-import { env } from "../../env.mjs";
 import Typewriter from "typewriter-effect";
-import { Configuration, OpenAIApi } from "openai";
 import { XIcon } from "@heroicons/react/solid";
-const configuration = new Configuration({
-  apiKey: env.NEXT_PUBLIC_OPENAI_API,
-});
-// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-delete configuration.baseOptions.headers["User-Agent"];
-
-const openai = new OpenAIApi(configuration);
+import { askEditorGPT } from "../../utils/askEditorGPT";
 
 // type Roles = "user" | "assistant" | "system";
 export default function ChatGPT(props: {
@@ -49,22 +41,14 @@ export default function ChatGPT(props: {
             : message;
         // eslint-disable-next-line @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-unsafe-member-access
         history.push([session?.user?.name || "Guest", message]);
-        const completion = await openai.createChatCompletion({
-          model: "gpt-3.5-turbo",
-          messages: [{ role: "user", content: context }],
-          temperature: 1,
-          max_tokens: 256,
-          top_p: 1,
-          frequency_penalty: 0,
-          presence_penalty: 0,
-        });
+        const reply = await askEditorGPT(context);
 
         setHistory(
           // Replace the state
           [
             // with a new array
             ...history, // that contains all the old items
-            ["EditorGPT", completion?.data?.choices[0]?.message?.content || ""], // and one new item at the end
+            ["EditorGPT", reply], // and one new item at the end
           ]
         );
       }
